@@ -1,0 +1,19 @@
+const mongoose = require("mongoose");
+
+// ── Product Schema ────────────────────────────────────────────
+// Keeps it simple: just the fields we actually display.
+const productSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    description: { type: String, required: true },
+    price: { type: Number, required: true, min: 0 },
+    image: { type: String, required: true },       // Unsplash URL
+    category: { type: String, required: true },
+    rating: { type: Number, default: 4.0, min: 1, max: 5 },
+    reviews: { type: Number, default: 0 },
+    inStock: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Product", productSchema);

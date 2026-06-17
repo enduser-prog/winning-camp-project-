@@ -1,0 +1,31 @@
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || "/api",
+});
+
+// ── Products ──────────────────────────────────────────────────
+export const getProducts = (params = {}) =>
+  api.get("/products", { params }).then((r) => r.data);
+
+export const getProduct = (id) =>
+  api.get(`/products/${id}`).then((r) => r.data);
+
+export const getCategories = () =>
+  api.get("/products/categories").then((r) => r.data);
+
+// ── Cart ──────────────────────────────────────────────────────
+export const getCart = (sessionId) =>
+  api.get(`/cart/${sessionId}`).then((r) => r.data);
+
+export const addToCart = (sessionId, productId, quantity = 1) =>
+  api.post(`/cart/${sessionId}/add`, { productId, quantity }).then((r) => r.data);
+
+export const updateCart = (sessionId, productId, quantity) =>
+  api.put(`/cart/${sessionId}/update`, { productId, quantity }).then((r) => r.data);
+
+export const removeFromCart = (sessionId, productId) =>
+  api.delete(`/cart/${sessionId}/remove/${productId}`).then((r) => r.data);
+
+export const clearCart = (sessionId) =>
+  api.delete(`/cart/${sessionId}/clear`).then((r) => r.data);

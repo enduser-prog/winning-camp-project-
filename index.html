@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface font-body text-ink antialiased;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-600 text-white font-medium px-5 py-2.5 rounded-xl
+           hover:bg-brand-700 active:scale-95 transition-all duration-150 focus:outline-none
+           focus:ring-2 focus:ring-brand-400 focus:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border border-ink-faint text-ink font-medium px-5 py-2.5 rounded-xl
+           hover:bg-gray-50 active:scale-95 transition-all duration-150 focus:outline-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-ink-muted font-medium px-4 py-2 rounded-xl
+           hover:text-ink hover:bg-gray-100 transition-all duration-150;
+  }
+
+  /* ── Cards ───────────────────────────────────────────── */
+  .card {
+    @apply bg-surface-card rounded-2xl shadow-card overflow-hidden;
+  }
+  .card-hover {
+    @apply hover:shadow-hover hover:-translate-y-1 transition-all duration-200;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────── */
+  .input {
+    @apply w-full border border-ink-faint rounded-xl px-4 py-2.5 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent
+           placeholder:text-ink-muted transition;
+  }
+
+  /* ── Badge ───────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center text-xs font-medium px-2.5 py-0.5 rounded-full;
+  }
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease both;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0ee 25%, #e8e8e6 50%, #f0f0ee 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+}
